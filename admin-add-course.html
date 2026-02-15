@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Add Course - Admin</title>
+  <link rel="stylesheet" href="css/style.css">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="js/app.js" defer></script>
+</head>
+<body onload="requireAuth('admin')">
+  <div class="dashboard">
+    <header class="header">
+      <div class="container header-content">
+        <!-- Dynamic welcome and logout -->
+      </div>
+    </header>
+    <main class="container" style="padding: 40px 20px;">
+      <h2>Add New Course</h2>
+      <form id="add-course-form" style="max-width: 600px;">
+        <div class="form-group">
+          <label>Title</label>
+          <input type="text" id="title" required>
+        </div>
+        <div class="form-group">
+          <label>Description</label>
+          <textarea id="description" rows="4"></textarea>
+        </div>
+        <div class="form-group">
+          <label>Instructor</label>
+          <input type="text" id="instructor">
+        </div>
+        <div class="form-group">
+          <label>Start Date</label>
+          <input type="date" id="start_date">
+        </div>
+        <div class="form-group">
+          <label>End Date</label>
+          <input type="date" id="end_date">
+        </div>
+        <button type="submit" class="btn">Create Course</button>
+      </form>
+    </main>
+  </div>
+
+  <script>
+    document.getElementById('add-course-form').addEventListener('submit', async (e) => {
+      e.preventDefault()
+      const course = {
+        title: document.getElementById('title').value,
+        description: document.getElementById('description').value,
+        instructor: document.getElementById('instructor').value,
+        start_date: document.getElementById('start_date').value || null,
+        end_date: document.getElementById('end_date').value || null
+      }
+      const { error } = await supabaseClient.from('courses').insert(course)
+      if (error) alert('Error: ' + error.message)
+      else {
+        alert('Course created!')
+        window.location.href = 'admin.html'
+      }
+    })
+  </script>
+</body>
+</html>

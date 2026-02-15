@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Portal - Adequate Success</title>
+  <link rel="stylesheet" href="css/style.css">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="js/app.js" defer></script>
+</head>
+<body onload="loadAdminDashboard()">
+  <div class="dashboard">
+    <header class="header">
+      <div class="container header-content">
+        <!-- Dynamic welcome and logout -->
+      </div>
+    </header>
+    <main class="container" style="padding: 40px 20px;">
+      <h2>Admin Dashboard</h2>
+      <div id="stats-container" class="cards-grid" style="margin-bottom: 40px;">
+        <!-- Stats loaded by JS -->
+      </div>
+
+      <h3>Quick Actions</h3>
+      <div class="admin-actions">
+        <button class="btn" onclick="window.location.href='admin-add-course.html'">+ Add New Course</button>
+        <button class="btn" onclick="window.location.href='admin-enrollments.html'">Manage Enrollments</button>
+        <button class="btn" onclick="window.location.href='admin-materials.html'">Upload Materials</button>
+      </div>
+
+      <h3 style="margin-top: 40px;">Manage Courses</h3>
+      <div id="admin-courses" class="cards-grid">
+        <!-- Courses list loaded by JS -->
+      </div>
+    </main>
+  </div>
+</body>
+</html>

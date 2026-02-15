@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Course Materials - Adequate Success</title>
+  <link rel="stylesheet" href="css/style.css">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="js/app.js" defer></script>
+</head>
+<body onload="loadCourseMaterials()">
+  <div class="dashboard">
+    <header class="header">
+      <div class="container header-content">
+        <!-- Dynamic welcome and logout -->
+      </div>
+    </header>
+    <main class="container" style="padding: 40px 20px;">
+      <a href="student.html" style="display: inline-block; margin-bottom: 20px;">← Back to My Courses</a>
+      <h1 id="course-title"></h1>
+      <p id="course-description" style="margin-bottom: 30px;"></p>
+      <h2>Materials</h2>
+      <ul id="materials-list" class="materials-list">
+        <!-- Materials loaded by JS -->
+      </ul>
+    </main>
+  </div>
+</body>
+</html>
